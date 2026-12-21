@@ -18,7 +18,8 @@ assert.equal(template.split,15);assert.equal($('keyGrid').children[0].children.l
 $('keyPaste').value='ABCDE'.repeat(5);$('applyPasteBtn').onclick();assert.equal(Object.keys(keyDraft).length,25);$('saveKeyBtn').onclick();
 assert.equal(getKey().sheet.count,25);assert.equal(getKey().sheet.options,5);
 $('sheetLayout').value='original';$('sheetLayout').onchange();assert.equal(config.layout,'original');assert.equal(template.questions[1].bubbles.A.radius_pt,6.2);
-$('sheetLayout').value='fit';$('sheetLayout').onchange();assert.equal(config.layout,'fit');assert.ok(template.questions[1].bubbles.A.radius_pt>6.2);
+$('sheetLayout').value='fit-v1';$('sheetLayout').onchange();assert.equal(config.layout,'fit-v1');const previousLast=template.questions[1].bubbles.E.x;
+$('sheetLayout').value='fit';$('sheetLayout').onchange();assert.equal(config.layout,'fit');assert.ok(template.questions[1].bubbles.A.radius_pt>6.2);assert.ok(template.questions[1].bubbles.E.x<previousLast);
 for(const id of ['editYear','editClass','editNo','editSubject','editPupilName'])$(id).value='';
 current={answers:Object.fromEntries(Array.from({length:25},(_,i)=>[i+1,{answer:'ABCDE'[i%5],status:'ok'}]))};
 refreshReview();assert.equal($('saveResultBtn').disabled,false);
@@ -29,4 +30,5 @@ applyConfig({count:40,options:4,shape:'circle'});$('keyPaste').value='ABCD'.repe
 $('optionCount').value='2';$('optionCount').onchange();assert.ok(Object.values(keyDraft).every(a=>'AB'.includes(a)));
 console.log('Passed app flow: settings, splits, keys, partial paste, optional ID, independent unnamed records.');
 `,context);
+
 

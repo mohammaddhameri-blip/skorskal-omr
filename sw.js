@@ -1,5 +1,5 @@
-const CACHE='skorskal-omr-v20261222-auto-fit';
-const FILES=['./','./index.html','./style.css?v=20261222-auto-fit','./app.js?v=20261222-auto-fit','./sheet.js','./vision.js','./workbook.js','./template.json','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
+const CACHE='skorskal-omr-v20261222-wide-gap';
+const FILES=['./','./index.html','./style.css?v=20261222-wide-gap','./app.js?v=20261222-wide-gap','./sheet.js','./vision.js','./workbook.js','./template.json','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('skorskal-omr-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
@@ -19,6 +19,7 @@ self.addEventListener('fetch',event=>{
     })));
   }
 });
+
 
 
 

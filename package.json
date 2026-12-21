@@ -5,9 +5,10 @@
   "type": "module",
   "description": "Configurable on-device OMR grading",
   "scripts": {
-    "test": "node test-app.mjs && node test-sheet.mjs"
+    "test": "node test-app.mjs && node test-sheet.mjs fit && node test-sheet.mjs fit-v1 && node test-sheet.mjs original"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"
   }
 }
+

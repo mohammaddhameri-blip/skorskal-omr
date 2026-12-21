@@ -223,9 +223,9 @@ function updateKeyGrid(){
 }
 let keyDraft={};
 function applyConfig(value){
-  config=settings(value);template=buildTemplate(baseTemplate,config);persist('sheet',config);
+  config=settings({...value,layout:config.layout});template=buildTemplate(baseTemplate,config);persist('sheet',config);
   $('questionCount').value=config.count;$('optionCount').value=config.options;$('bubbleShape').value=config.shape;
-  $('sheetInfo').textContent=`${config.count} questions · ${template.split} + ${config.count-template.split} · A–${'ABCDE'[config.options-1]} · ${config.shape}`;
+  $('sheetInfo').textContent=`${config.count} questions · ${template.split} + ${config.count-template.split} · A–${'ABCDE'[config.options-1]} · ${config.shape} · ${config.layout==='fit'?'Auto-fit':'Original'}`;
   $('leftLabel').textContent=`Q1–${template.split}`;$('rightLabel').textContent=template.split<config.count?`Q${template.split+1}–${config.count}`:'—';
 }
 function refreshKeySelector(preferred=$('activeKey').value){
@@ -236,13 +236,22 @@ function refreshKeySelector(preferred=$('activeKey').value){
 }
 function selectKey(){const key=getKey();persist('activeKey',$('activeKey').value);if(key)applyConfig(key.sheet||{count:40,options:4,shape:'circle'});else applyConfig(config);if(current){current=null;$('reviewBody').hidden=true;$('reviewEmpty').hidden=false;message('Answer key changed. Scan the paper again.');}}
 $('activeKey').onchange=selectKey;
+$('sheetLayout').value=config.layout;
+$('sheetLayout').onchange=()=>{
+  config=settings({...config,layout:$('sheetLayout').value});
+  applyConfig(config);current=null;scanned=null;warp=null;
+  $('reviewBody').hidden=true;$('reviewEmpty').hidden=false;
+  $('reviewStatus').textContent='Waiting';$('reviewStatus').className='mini-pill';
+  if(workCanvas){showSource();message('Sheet layout changed. Tap Scan again before saving.');}
+  else message('Sheet layout changed. Use the matching printed sheet.');
+};
 for(const id of ['questionCount','optionCount','bubbleShape'])$(id).onchange=()=>{
   const next=settings({count:$('questionCount').value,options:$('optionCount').value,shape:$('bubbleShape').value});
   const filtered=Object.fromEntries(Object.entries(keyDraft).filter(([q,a])=>Number(q)<=next.count&&'ABCDE'.slice(0,next.options).includes(a)));
   if(Object.keys(filtered).length<Object.keys(keyDraft).length&&!confirm('This removes answers outside the new question count/options. Continue?')){applyConfig(config);return;}
   keyDraft=filtered;applyConfig(next);updateKeyGrid();current=null;$('reviewBody').hidden=true;$('reviewEmpty').hidden=false;
 };
-$('printSheetBtn').onclick=()=>{download('<!doctype html><html><head><meta charset="utf-8"><title>Skorskal answer sheet</title><style>@page{size:A4;margin:0}body{margin:0}svg{display:block;width:210mm;height:297mm}button{margin:12px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">Print / Save as PDF (A4, actual size, no margins)</button>'+sheetSVG(template)+'</body></html>',`Skorskal_${config.count}_${config.options}_${config.shape}.html`,'text/html');toast('Open the downloaded sheet to print or save as PDF.');};
+$('printSheetBtn').onclick=()=>{download('<!doctype html><html><head><meta charset="utf-8"><title>Skorskal answer sheet</title><style>@page{size:A4;margin:0}body{margin:0}svg{display:block;width:210mm;height:297mm}button{margin:12px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">Print / Save as PDF (A4, actual size, no margins)</button>'+sheetSVG(template)+'</body></html>',`Skorskal_${config.count}_${config.options}_${config.shape}_${config.layout}.html`,'text/html');toast('Open the downloaded sheet to print or save as PDF.');};
 
 function renderKeys(){const id=keyId($('keyYear').value,$('keySubject').value),key=keys[id];if(key){$('keyTitle').value=key.title;keyDraft={...key.answers};applyConfig(key.sheet||{count:40,options:4,shape:'circle'});}else{keyDraft={};$('keyTitle').value='';}updateKeyGrid();renderSavedKeys();}
 for(const id of ['keyYear','keySubject'])$(id).addEventListener('change',renderKeys);
@@ -345,4 +354,5 @@ async function init(){try{
   if('serviceWorker'in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 }catch(e){message('Could not initialize Skorskal: '+e.message+'. Serve this folder over localhost or HTTPS.','error');}}
 init();
+
 

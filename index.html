@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#102739"><meta name="description" content="skorskal: mobile OMR grading for 40-question A4 sheets. All marking stays on this device.">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('skorskal_theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-  <link rel="stylesheet" href="style.css?v=20261222-auto-fit"><title>skorskal · OMR Scanner</title>
+  <link rel="stylesheet" href="style.css?v=20261222-wide-gap"><title>skorskal · OMR Scanner</title>
 </head>
 <body>
 <header class="app-header">
@@ -22,7 +22,7 @@
   <main>
     <section class="page visible" id="page-scan">
       <div class="page-heading"><div><span class="eyebrow">OMR SCANNER</span><h1>Mark a paper</h1><p>Point the camera at all four black squares, or upload a photo.</p></div><button class="btn secondary" id="printSheetBtn">Download printable OMR ↗</button></div>
-      <div class="card slim"><label>Answer scheme<select id="activeKey"></select></label><label>Sheet layout<select id="sheetLayout"><option value="fit" selected>Auto-fit (new sheets)</option><option value="original">Original (previously printed sheets)</option></select></label><p id="sheetInfo" class="helper"></p><p class="helper">No class roster needed. Only shaded answers are scanned. Pupil name is optional. Match the layout to the printed sheet before scanning: new sheets say Auto-fit in the footer.</p></div><div class="scan-layout">
+      <div class="card slim"><label>Answer scheme<select id="activeKey"></select></label><label>Sheet layout<select id="sheetLayout"><option value="fit" selected>Auto-fit (wide gap)</option><option value="fit-v1">Earlier Auto-fit (narrow gap)</option><option value="original">Original (compact rows)</option></select></label><p id="sheetInfo" class="helper"></p><p class="helper">No class roster needed. Only shaded answers are scanned. Pupil name is optional. Match the layout to the printed sheet before scanning. Sheets with “Auto-fit” in the footer use Earlier Auto-fit.</p></div><div class="scan-layout">
         <div class="card scan-card">
           <div class="scanner-stage" id="scannerStage">
             <div id="emptyScan" class="scan-empty"><div class="scan-icon">⌗</div><strong>Ready to scan</strong><p>Use a well-lit, flat A4 sheet.<br>Keep all four corner squares visible.</p></div>
@@ -92,11 +92,12 @@
       <div class="card slim"><div class="card-head"><h3>All results</h3><span class="mini-pill" id="resultsCount">0 saved</span></div><div class="scroll-table"><table><thead><tr><th>Pupil</th><th>Paper</th><th>Mark</th><th>Status</th><th></th></tr></thead><tbody id="resultsTable"></tbody></table></div></div>
     </section>
   </main>
-  <footer>skorskal© by MrDhameri <span>·</span> A4 <span>·</span> 1–60 questions <span>·</span> v1.7 <span>·</span> On-device marking</footer>
+  <footer>skorskal© by MrDhameri <span>·</span> A4 <span>·</span> 1–60 questions <span>·</span> v1.8 <span>·</span> On-device marking</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="app.js?v=20261222-auto-fit"></script>
+<script type="module" src="app.js?v=20261222-wide-gap"></script>
 </body>
 </html>
+
 
 

@@ -225,7 +225,7 @@ let keyDraft={};
 function applyConfig(value){
   config=settings({...value,layout:config.layout});template=buildTemplate(baseTemplate,config);persist('sheet',config);
   $('questionCount').value=config.count;$('optionCount').value=config.options;$('bubbleShape').value=config.shape;
-  $('sheetInfo').textContent=`${config.count} questions · ${template.split} + ${config.count-template.split} · A–${'ABCDE'[config.options-1]} · ${config.shape} · ${config.layout==='fit'?'Auto-fit':'Original'}`;
+  $('sheetInfo').textContent=`${config.count} questions · ${template.split} + ${config.count-template.split} · A–${'ABCDE'[config.options-1]} · ${config.shape} · ${config.layout==='fit'?'Auto-fit (wide gap)':config.layout==='fit-v1'?'Earlier Auto-fit':'Original'}`;
   $('leftLabel').textContent=`Q1–${template.split}`;$('rightLabel').textContent=template.split<config.count?`Q${template.split+1}–${config.count}`:'—';
 }
 function refreshKeySelector(preferred=$('activeKey').value){
@@ -354,5 +354,6 @@ async function init(){try{
   if('serviceWorker'in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 }catch(e){message('Could not initialize Skorskal: '+e.message+'. Serve this folder over localhost or HTTPS.','error');}}
 init();
+
 
 
